@@ -1,9 +1,5 @@
 const isWorkingAgePerson = function (age) {
-  if (age >= 16 && age <= 64) {
-    return true;
-  } else {
-    return false;
-  }
+  return age >= 16 && age <= 64;
 };
 
 console.log(isWorkingAgePerson(20)); // true
