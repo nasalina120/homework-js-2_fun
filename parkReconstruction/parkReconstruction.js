@@ -18,6 +18,21 @@ function calculateSurfaceArea(shapeType, param1, param2) {
   }
 }
 
+function calculatePaintBoxes(area, layersCount = 1) {
+  if (
+    !Number.isFinite(area) ||
+    area <= 0 ||
+    !Number.isFinite(layersCount) ||
+    layersCount <= 0
+  ) {
+    return 0;
+  }
+
+  const boxes = area * layersCount;
+  const L = boxes * 0.1;
+  return Math.ceil(L / 1);
+}
+
 const cubeEdge = 5;
 const cubeArea = calculateSurfaceArea("cube", cubeEdge);
 console.log(" S_cube  :>> ", cubeArea);
@@ -30,3 +45,10 @@ const cylinderArea = calculateSurfaceArea(
   cylinderHeight,
 );
 console.log("S_cylinder :>> ", cylinderArea);
+
+const layersForCylinder = 2;
+const boxesForCylinder = calculatePaintBoxes(cylinderArea, layersForCylinder);
+console.log("boxesForCylinder :>> ", boxesForCylinder);
+
+const boxesCubLayers = calculatePaintBoxes(cubeArea, 3);
+console.log("boxesCube3Layers :>> ", boxesCubLayers);
