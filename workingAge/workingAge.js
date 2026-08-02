@@ -1,3 +1,9 @@
+/**
+ * Чи є людина працездатного віку (від 16 до 64 років включно).
+ * @param {number} age - вік
+ * @returns {boolean} - true, якщо вік працездатний, інакше false.
+ */
+
 const isWorkingAgePerson = function (age) {
   return age >= 16 && age <= 64;
 };
