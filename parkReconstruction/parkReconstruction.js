@@ -41,28 +41,35 @@ function calculatePaintBoxes(area, layersCount = 1) {
   return Math.ceil(L / 1);
 }
 
+function printPaintReport(shape, layersCount, area, boxesCount) {
+  if (area === 0 || boxesCount === 0) {
+    console.log("Неможливо виконати розрахунок через некоректні дані.");
+  } else {
+    console.log(
+      `Для фарбування фігури [${shape}] у [${layersCount}] шарів необхідно придбати [${boxesCount}] банок фарби.`,
+    );
+  }
+}
+
 const cubeEdge = 5;
+const layersForCube = 3;
 const cubeArea = calculateSurfaceArea("cube", cubeEdge);
-console.log(" S_cube  :>> ", cubeArea);
+const boxesForCube = calculatePaintBoxes(cubeArea, layersForCube);
+printPaintReport("cube", layersForCube, cubeArea, boxesForCube);
 
 const cylinderRadius = 2;
 const cylinderHeight = 5;
+const layersForCylinder = 2;
 const cylinderArea = calculateSurfaceArea(
   "cylinder",
   cylinderRadius,
   cylinderHeight,
 );
-console.log("S_cylinder :>> ", cylinderArea);
+const boxesForCylinder = calculatePaintBoxes(cylinderArea, layersForCylinder);
+printPaintReport("cylinder", layersForCylinder, cylinderArea, boxesForCylinder);
 
 const circleRadius = 2;
+const layersForCircle = 3;
 const circleArea = calculateSurfaceArea("circle", circleRadius);
-console.log(" S_circle  :>> ", circleArea);
-
-const boxesForCylinder = calculatePaintBoxes(cylinderArea, 2);
-console.log("boxesForCylinder :>> ", boxesForCylinder);
-
-const boxesCubLayers = calculatePaintBoxes(cubeArea, 3);
-console.log("boxesCubeLayers :>> ", boxesCubLayers);
-
-const boxesCircleLayers = calculatePaintBoxes(circleArea, 3);
-console.log("boxesCircleLayers :>> ", boxesCircleLayers);
+const boxesForCircle = calculatePaintBoxes(circleArea, layersForCircle);
+printPaintReport("circle", layersForCircle, circleArea, boxesForCircle);
