@@ -2,7 +2,11 @@ function calculateSurfaceArea(shapeType, param1, param2) {
   if (!Number.isFinite(param1) || param1 <= 0) {
     return 0;
   }
-  if (shapeType !== "cube" && shapeType !== "cylinder") {
+  if (
+    shapeType !== "cube" &&
+    shapeType !== "cylinder" &&
+    shapeType !== "circle"
+  ) {
     return 0;
   }
 
@@ -15,6 +19,10 @@ function calculateSurfaceArea(shapeType, param1, param2) {
   }
   if (shapeType === "cylinder") {
     return 2 * Math.PI * param1 * (param1 + param2);
+  }
+
+  if (shapeType === "circle") {
+    return Math.PI * param1 ** 2;
   }
 }
 
@@ -46,9 +54,15 @@ const cylinderArea = calculateSurfaceArea(
 );
 console.log("S_cylinder :>> ", cylinderArea);
 
-const layersForCylinder = 2;
-const boxesForCylinder = calculatePaintBoxes(cylinderArea, layersForCylinder);
+const circleRadius = 2;
+const circleArea = calculateSurfaceArea("circle", circleRadius);
+console.log(" S_circle  :>> ", circleArea);
+
+const boxesForCylinder = calculatePaintBoxes(cylinderArea, 2);
 console.log("boxesForCylinder :>> ", boxesForCylinder);
 
 const boxesCubLayers = calculatePaintBoxes(cubeArea, 3);
-console.log("boxesCube3Layers :>> ", boxesCubLayers);
+console.log("boxesCubeLayers :>> ", boxesCubLayers);
+
+const boxesCircleLayers = calculatePaintBoxes(circleArea, 3);
+console.log("boxesCircleLayers :>> ", boxesCircleLayers);
